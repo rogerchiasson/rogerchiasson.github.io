@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RTC Strategic Partners — Roger Chiasson</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F8F7F4;
+      --primary: #1E3A2F;
+      --accent: #9B7A2F;
+      --text: #1A1A1A;
+      --muted: #666666;
+      --card: #EEECEA;
+      --border: #D4D0C8;
+      --white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-contact {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-contact:hover { color: var(--accent); }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 600;
+      color: var(--primary);
+      line-height: 1.08;
+      margin-bottom: 2rem;
+    }
+
+    .hero-tagline {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--text);
+      max-width: 600px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-credentials {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Signature gap-divider: a rule with a break, the break marked with a gold diamond */
+    .gap-divider {
+      display: flex;
+      align-items: center;
+      margin: 4rem 0;
+    }
+    .gap-divider::before {
+      content: '';
+      flex: 3;
+      height: 1px;
+      background: var(--border);
+    }
+    .gap-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .gap-mark {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      transform: rotate(45deg);
+      margin: 0 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.9rem;
+      line-height: 1.3;
+    }
+
+    .section-body {
+      font-size: 0.97rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 640px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      padding: 1.75rem 1.4rem;
+      border-top: 3px solid transparent;
+    }
+    .card:nth-child(1) { border-top-color: var(--border); }
+    .card:nth-child(2) { border-top-color: var(--accent); }
+    .card:nth-child(3) { border-top-color: var(--primary); }
+
+    .card-label {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.65rem;
+    }
+
+    .card-text {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .framework-link {
+      margin-top: 1.25rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .framework-link a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(155,122,47,0.3);
+    }
+    .framework-link a:hover { border-bottom-color: var(--accent); }
+
+    .proofs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem 3rem;
+    }
+
+    @media (max-width: 580px) {
+      .proofs { grid-template-columns: 1fr; }
+    }
+
+    .proof {
+      border-left: 2px solid var(--border);
+      padding-left: 1.25rem;
+    }
+
+    .proof-co {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .proof-result {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .proof-detail {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .threads {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .thread {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .thread-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--border);
+      font-weight: 600;
+      line-height: 1;
+      flex-shrink: 0;
+      width: 1.75rem;
+      text-align: right;
+      padding-top: 0.1rem;
+    }
+
+    .thread-title {
+      font-weight: 600;
+      font-size: 0.93rem;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .thread-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    footer {
+      background: var(--primary);
+      color: var(--white);
+      padding: 4rem 2rem 3rem;
+      margin-top: 5rem;
+    }
+
+    .footer-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .footer-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.4;
+      max-width: 520px;
+    }
+
+    .footer-sub {
+      font-size: 0.88rem;
+      opacity: 0.65;
+      margin-bottom: 2rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .footer-link {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.88rem;
+      opacity: 0.8;
+      border-bottom: 1px solid rgba(255,255,255,0.25);
+      padding-bottom: 2px;
+      transition: opacity 0.2s;
+    }
+    .footer-link:hover { opacity: 1; }
+
+    .footer-note {
+      font-size: 0.72rem;
+      opacity: 0.35;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand">RTC Strategic Partners</a>
+  <a href="mailto:roger.chiasson@gmail.com" class="nav-contact">roger.chiasson@gmail.com</a>
+</nav>
+
+<div class="container">
+
+  <section class="hero">
+    <p class="hero-eyebrow">Executive Operator &amp; Strategic Advisor</p>
+    <h1 class="hero-name">Roger Chiasson</h1>
+    <p class="hero-tagline">Ground-up diagnostic approach to read the landscape quickly, determine the scope and outcome potential of new opportunities, and drive implementation when the bet is worth making.</p>
+    <p class="hero-credentials">Dartmouth AB, Engineering Sciences &amp; Economics &nbsp;&middot;&nbsp; Harvard Business School MBA</p>
+  </section>
+
+  <div class="gap-divider"><div class="gap-mark"></div></div>
+
+  <section>
+    <p class="section-label">How I Think</p>
+    <h2 class="section-heading">Every situation calls for a read, then a decision.</h2>
+    <p class="section-body">After thirty years across five industries — both sides of EW and MW, operator and advisor — the diagnostic function is the same regardless of the chair: figure out the real hand before committing the stack.</p>
+
+    <div class="cards">
+      <div class="card">
+        <p class="card-label">Decision 01</p>
+        <p class="card-title">Fold</p>
+        <p class="card-text">Not every opportunity deserves a bet. The fastest value I deliver is telling you clearly when to walk away — before you've committed the time or capital.</p>
+      </div>
+      <div class="card">
+        <p class="card-label">Decision 02</p>
+        <p class="card-title">Slow Play</p>
+        <p class="card-text">Some situations have real potential but need the right structure before committing fully. Build the thesis, stress-test it, and size the position accordingly.</p>
+      </div>
+      <div class="card">
+        <p class="card-label">Decision 03</p>
+        <p class="card-title">All In</p>
+        <p class="card-text">When the gap is real, the structure is sound, and the team can execute — move before the market prices it in. Conviction without hesitation.</p>
+      </div>
+    </div>
+
+    <p class="framework-link">Full framework: <a href="#">David vs. Goliath &rarr;</a> &nbsp;<span style="opacity:0.5">(tinyurl — coming soon)</span></p>
+  </section>
+
+  <div class="gap-divider"><div class="gap-mark"></div></div>
+
+  <section>
+    <p class="section-label">Track Record</p>
+    <h2 class="section-heading">Five industries. Both sides of the bet.</h2>
+
+    <div class="proofs">
+      <div class="proof">
+        <p class="proof-co">Bauer Hockey / Nike</p>
+        <p class="proof-result">$40M &rarr; $100M US revenue</p>
+        <p class="proof-detail">Cross-functional diagnostic role connecting operations, supply chain, and sales before the title existed for it.</p>
+      </div>
+      <div class="proof">
+        <p class="proof-co">Myteam / Active Network</p>
+        <p class="proof-result">Top internet-era venture return</p>
+        <p class="proof-detail">Co-developed the business plan, scaled through five technology acquisitions. North Bridge's best internet-era return.</p>
+      </div>
+      <div class="proof">
+        <p class="proof-co">Oblique / Fluid Inside &rarr; MIPS AB</p>
+        <p class="proof-result">600K+ helmets. Acquired by global market leader.</p>
+        <p class="proof-detail">Bootstrapped ingredient brand into helmets with CCM, Fox Racing, and Briko. Directed sale to publicly traded MIPS AB.</p>
+      </div>
+      <div class="proof">
+        <p class="proof-co">Shoes For Crews — Europe</p>
+        <p class="proof-result">22% IRR &nbsp;&middot;&nbsp; 3.3x MOIC</p>
+        <p class="proof-detail">Recruited by Advent International. Correctly scoped European expansion and contributed to a successful six-year hold exit.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="gap-divider"><div class="gap-mark"></div></div>
+
+  <section style="padding-bottom: 1rem;">
+    <p class="section-label">Currently Active</p>
+    <h2 class="section-heading">Where the work is happening now.</h2>
+
+    <div class="threads">
+      <div class="thread">
+        <span class="thread-num">1</span>
+        <div>
+          <p class="thread-title">Strategic Advisory — Venture &amp; Growth-Stage Companies</p>
+          <p class="thread-desc">Contract and advisory engagements across sports technology, consumer products, 3D additive manufacturing, and AI-enabled services. Thesis and structure assessment, go-to-market, operational sequencing.</p>
+        </div>
+      </div>
+      <div class="thread">
+        <span class="thread-num">2</span>
+        <div>
+          <p class="thread-title">AI-Enabled Business Diagnostic Artifacts</p>
+          <p class="thread-desc">Applying the gap-first and David vs. Goliath frameworks to business diagnostics through interactive AI-powered tools. Currently in development.</p>
+        </div>
+      </div>
+      <div class="thread">
+        <span class="thread-num">3</span>
+        <div>
+          <p class="thread-title">Hockey Player Evaluation — Deception Analytics</p>
+          <p class="thread-desc">A framework built around deception as a separating skill distinct from traditional production metrics. Developed for potential use with NHL organizations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <p class="footer-heading">The bet is worth making when you know what you're holding.</p>
+    <p class="footer-sub">Open to full-time or contract engagements where the opportunity is real.</p>
+    <div class="footer-links">
+      <a href="mailto:roger.chiasson@gmail.com" class="footer-link">roger.chiasson@gmail.com</a>
+      <a href="https://linkedin.com/in/rogerchiasson" class="footer-link" target="_blank">LinkedIn</a>
+      <a href="tel:6173069421" class="footer-link">(617) 306-9421</a>
+    </div>
+    <p class="footer-note">&copy; 2026 RTC Strategic Partners</p>
+  </div>
+</footer>
+
+</body>
+</html>
